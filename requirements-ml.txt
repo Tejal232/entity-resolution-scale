@@ -1,0 +1,3 @@
+# Optional deep-matcher stack. Only needed for src/entity_resolution/deep_matcher.py.
+# CPU wheels are fine for the 5-week scope; the FastAPI service does not require this file.
+torch>=2.3

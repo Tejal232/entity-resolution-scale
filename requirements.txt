@@ -1,0 +1,8 @@
+# Core runtime (CPU-only, $0 locally). Deep-matcher extras live in requirements-ml.txt.
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+numpy>=1.26
+pandas>=2.2
+scikit-learn>=1.4
+httpx>=0.27

@@ -1,0 +1,44 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+
+  worker:
+    build: .
+    command: ["python", "-m", "entity_resolution.batch", "--source", "data/crm_export.jsonl", "--out", "artifacts/resolved.json"]
+    env_file:
+      - .env
+    profiles: ["batch"]
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+
+  label-studio:
+    # Local human-review queue (free, runs in Docker; the $0 substitute for an SQS-backed queue).
+    image: heartexlabs/label-studio:latest
+    ports:
+      - "8080:8080"
+    environment:
+      - LABEL_STUDIO_HOST=http://localhost:8080
+    volumes:
+      - ./artifacts/label-studio:/label-studio/data
+    profiles: ["labeling"]
