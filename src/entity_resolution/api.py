@@ -74,3 +74,10 @@ def drift_status() -> dict[str, Any]:
     if _drift.reference is None:
         return {"status": "no_reference_window", "hint": "run a validated batch, then set_reference"}
     return {"status": "armed", "reference_size": _drift.reference.candidate_count}
+
+
+def main() -> None:
+    """Console-script entry point (`er-api`)."""
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=8000)
