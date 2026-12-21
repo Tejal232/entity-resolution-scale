@@ -56,4 +56,4 @@ def test_oracle_labels_round_trip() -> None:
     pool, _ = _pool()
     gold = {pool[0].key, pool[22].key}
     labels = to_labeled(pool, [0, 1, 22], gold)
-    assert [l.label for l in labels] == [True, False, True]
+    assert [lbl.label for lbl in labels] == [True, False, True]

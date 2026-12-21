@@ -17,7 +17,7 @@ from collections.abc import Sequence
 
 import numpy as np
 
-from entity_resolution.schema import LabeledPair, PairKey, ScoredPair
+from entity_resolution.schema import PairKey, ScoredPair
 
 
 def prf(tp: int, fp: int, fn: int) -> dict[str, float]:

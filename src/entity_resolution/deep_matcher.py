@@ -43,7 +43,7 @@ class DeepMatcher:
         self.opt = torch.optim.Adam(self.model.parameters(), lr=lr)
         self.epochs = epochs
 
-    def fit(self, X: "Sequence[Sequence[float]]", y: "Sequence[int]") -> "DeepMatcher":  # noqa: F821
+    def fit(self, X: Sequence[Sequence[float]], y: Sequence[int]) -> DeepMatcher:  # noqa: F821
         torch = self._torch
         Xt = torch.tensor(list(X), dtype=torch.float32)
         yt = torch.tensor(list(y), dtype=torch.float32).unsqueeze(1)
@@ -55,7 +55,7 @@ class DeepMatcher:
             self.opt.step()
         return self
 
-    def predict_proba(self, X: "Sequence[Sequence[float]]") -> list[float]:  # noqa: F821
+    def predict_proba(self, X: Sequence[Sequence[float]]) -> list[float]:  # noqa: F821
         torch = self._torch
         self.model.eval()
         with torch.no_grad():

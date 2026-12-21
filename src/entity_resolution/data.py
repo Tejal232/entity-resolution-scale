@@ -19,7 +19,7 @@ import zipfile
 from collections.abc import Iterator
 from pathlib import Path
 
-from entity_resolution.schema import PairKey, Record
+from entity_resolution.schema import LabeledPair, PairKey, Record
 
 DATASET_URLS: dict[str, str] = {
     "zenodo_clean_clean_benchmarks": "https://zenodo.org/records/8164151",
@@ -76,8 +76,7 @@ def make_synthetic_crm(
     rng = random.Random(seed)
     records: list[Record] = []
     gold: set[PairKey] = set()
-    eid = 0
-    for _ in range(n_entities):
+    for eid in range(n_entities):
         first = rng.choice(_FIRST)
         last = rng.choice(_LAST)
         name = f"{first} {last}"
@@ -95,7 +94,6 @@ def make_synthetic_crm(
         for i in range(len(ids)):
             for j in range(i + 1, len(ids)):
                 gold.add(frozenset((ids[i], ids[j])))
-        eid += 1
     return records, gold, []
 
 

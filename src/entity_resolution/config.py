@@ -68,7 +68,7 @@ class Settings:
     drift: DriftSettings = field(default_factory=DriftSettings)
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             env=os.getenv("ER_ENV", "local"),
             data_root=os.getenv("DATA_ROOT", "./data"),

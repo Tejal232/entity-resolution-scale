@@ -1,7 +1,6 @@
 import math
 import random
 
-
 from entity_resolution.blocking import CanopyBlocker, MinHashLSHBlocker, blocking_stats, total_pairs
 from entity_resolution.preprocessing import normalize_text
 from entity_resolution.schema import Record
@@ -66,7 +65,7 @@ def test_union_of_blockers_beats_each_alone(synthetic_crm) -> None:
 def test_s_curve_monotonic_in_similarity() -> None:
     lsh = MinHashLSHBlocker(num_perm=64, num_bands=16)
     probs = [lsh.survival_probability(s / 10) for s in range(0, 11)]
-    assert all(b >= a for a, b in zip(probs, probs[1:]))
+    assert all(b >= a for a, b in zip(probs, probs[1:], strict=False))
     assert math.isclose(probs[0], 0.0, abs_tol=1e-9)
     assert probs[-1] == 1.0
 

@@ -71,11 +71,11 @@ class EntityResolutionPipeline:
             if self.matcher is not None:
                 score = float(self.matcher.predict_proba(vec[None, :])[0])
             else:  # untrained fallback: rule score = weighted string similarity
-                feats = dict(zip(FEATURE_NAMES, vec.tolist()))
+                feats = dict(zip(FEATURE_NAMES, vec.tolist(), strict=False))
                 score = 0.6 * feats["jaro_winkler"] + 0.25 * feats["shingle_jaccard"] \
                     + 0.15 * feats["token_jaccard"]
             pairs.append(ScoredPair(left_id=l_id, right_id=r_id, score=score,
-                                    features=dict(zip(FEATURE_NAMES, vec.tolist()))))
+                                    features=dict(zip(FEATURE_NAMES, vec.tolist(), strict=False))))
         pairs.sort(key=lambda p: -p.score)
         return pairs
 

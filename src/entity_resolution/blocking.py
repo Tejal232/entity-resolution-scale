@@ -22,7 +22,7 @@ from collections.abc import Iterable, Sequence
 import numpy as np
 
 from entity_resolution.features import shingles
-from entity_resolution.schema import CandidatePair, PairKey, Record
+from entity_resolution.schema import PairKey, Record
 
 _MERSENNE_PRIME = (1 << 61) - 1  # kept for docs; hashing uses uint64 multiply-shift
 

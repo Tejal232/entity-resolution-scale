@@ -40,11 +40,12 @@ def main() -> None:
     with args.out.open("w", encoding="utf-8") as fh:
         for i in idx:
             p = scored[i]
+            choice = "match" if p.score >= 0.5 else "no-match"
             row = {
                 "data": {"left": p.left_id, "right": p.right_id,
                          "score": round(p.score, 4), "features": p.features},
-                "predictions": [{"result": [{"value": ["match"]} if p.score >= 0.5
-                                           else [{"value": ["no-match"]}]}]},
+                "predictions": [{"result": [{"from_id": p.left_id, "to_id": p.right_id,
+                                             "value": [choice]}]}],
             }
             fh.write(json.dumps(row) + "\n")
     print(f"wrote {len(idx)} pairs to {args.out}")

@@ -44,7 +44,7 @@ class LogisticPairwiseMatcher:
         return np.clip(1.0 / (1.0 + np.exp(-np.clip(z, -30, 30))), 1e-12, 1 - 1e-12)
 
     # -- public API ------------------------------------------------------
-    def fit(self, X: np.ndarray, y: np.ndarray) -> "LogisticPairwiseMatcher":
+    def fit(self, X: np.ndarray, y: np.ndarray) -> LogisticPairwiseMatcher:
         if X.shape[0] != y.shape[0]:
             raise ValueError("X and y length mismatch")
         if np.unique(y).size < 2:

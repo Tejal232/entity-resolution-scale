@@ -38,13 +38,13 @@ def benchmark_magellan(csv_path: Path) -> dict:
     pairs = list(iter_magellan_csv(csv_path))
     records: list[Record] = []
     seen: set[str] = set()
-    for l, r, _lab in pairs:
-        for rec in (l, r):
+    for left, right, _lab in pairs:
+        for rec in (left, right):
             if rec.record_id not in seen:
                 seen.add(rec.record_id)
                 records.append(rec)
-    gold: set[PairKey] = {frozenset((l.record_id, r.record_id)) for l, r, lab in pairs if lab}
-    labels = [LabeledPair(l.record_id, r.record_id, lab) for l, r, lab in pairs]
+    gold: set[PairKey] = {frozenset((left.record_id, right.record_id)) for left, right, lab in pairs if lab}
+    labels = [LabeledPair(left.record_id, right.record_id, lab) for left, right, lab in pairs]
     pipeline = EntityResolutionPipeline()
     out = pipeline.run(records, labels=labels[:500], gold_positive=gold)
     return {

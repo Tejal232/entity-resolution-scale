@@ -69,4 +69,4 @@ def test_matcher_rejects_single_class_training_data() -> None:
 def test_labels_roundtrip_through_oracle_generator() -> None:
     _, gold, _ = make_synthetic_crm(n_entities=20, seed=5)
     labels = [LabeledPair(left_id=sorted(k)[0], right_id=sorted(k)[1], label=True) for k in gold]
-    assert all(l.key in gold for l in labels)
+    assert all(lbl.key in gold for lbl in labels)

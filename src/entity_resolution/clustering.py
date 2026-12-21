@@ -88,7 +88,7 @@ def edge_cascade_size(edge: PairKey, clusters: dict[str, list[str]]) -> int:
     blast radius as ``n*(n-1)/2 - (n-1)`` for component size n: the pairs beyond
     the direct evidence that closure fabricates.
     """
-    for cid, members in clusters.items():
+    for _cid, members in clusters.items():
         if set(edge) <= set(members):
             n = len(members)
             return n * (n - 1) // 2 - (n - 1)
