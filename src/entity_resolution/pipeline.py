@@ -35,6 +35,8 @@ class PipelineOutput:
     cascade: dict[str, object] = field(default_factory=dict)
     metrics: dict[str, float] = field(default_factory=dict)
     budget_metrics: dict[str, float] = field(default_factory=dict)
+    #: The cutoff these numbers were produced at, so a report is self-describing.
+    threshold: float = 0.0
 
 
 class EntityResolutionPipeline:
@@ -91,16 +93,18 @@ class EntityResolutionPipeline:
         labels: Sequence[LabeledPair] | None = None,
         gold_positive: set[PairKey] | None = None,
         gold_clusters: dict[str, list[str]] | None = None,
+        threshold: float | None = None,
     ) -> PipelineOutput:
+        """Resolve a corpus. `threshold` overrides the configured match cutoff."""
+        t = threshold if threshold is not None else self.settings.match.threshold
         if labels and self.matcher is None:
             self.fit_matcher(records, labels)
         candidates, blocking = self.block(records, gold_positive)
         scored = self.score(records, candidates)
-        clusters = self.cluster(scored, all_ids=[r.record_id for r in records])
-        t = self.settings.match.threshold
+        clusters = self.cluster(scored, threshold=t, all_ids=[r.record_id for r in records])
         accepted = [p for p in scored if p.score >= t]
         out = PipelineOutput(scored_pairs=scored, accepted=accepted, clusters=clusters,
-                             blocking=blocking)
+                             blocking=blocking, threshold=t)
         if gold_positive is not None:
             pred = {p.key for p in accepted}
             out.metrics["pairwise"] = pairwise_metrics(pred, gold_positive, universe=candidates)

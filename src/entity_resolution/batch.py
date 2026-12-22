@@ -46,9 +46,10 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     pipeline = EntityResolutionPipeline()
-    out = pipeline.run(records, gold_positive=gold)
+    out = pipeline.run(records, gold_positive=gold, threshold=args.threshold)
     report = {
         "n_records": len(records),
+        "threshold": out.threshold,
         "n_clusters": len(out.clusters),
         "blocking": out.blocking,
         "metrics": out.metrics,
